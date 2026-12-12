@@ -1,0 +1,13 @@
+school,year,score,criteria,judge_name,judge_number
+Portela,1968,9,ALEGORIAS E ADEREÇOS,Jurado A,judge1
+Portela,1968,10,ALEGORIAS E ADEREÇOS,Jurado B,judge2
+Imperatriz Leopoldinense,2010,9.9,HARMONIA,Jurado A,judge1
+Imperatriz Leopoldinense,2010,10,HARMONIA,Jurado B,judge2
+Imperatriz Leopoldinense,2010,10,HARMONIA,Jurado C,judge3
+Imperatriz Leopoldinense,2010,,HARMONIA,Jurado D,judge4
+Portela,2010,9.8,HARMONIA,Jurado A,judge1
+Portela,2010,9.9,HARMONIA,Jurado B,judge2
+Portela,2010,10,HARMONIA,Jurado C,judge3
+Portela,2010,10,HARMONIA,Jurado D,judge4
+Portela,2010,10,BATERIA,Jurado A,judge1
+Portela,2010,9.9,BATERIA,Jurado B,judge2

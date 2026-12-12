@@ -1,0 +1,16 @@
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+
+# Local audit outputs and snapshots
+/dev/auditoria/runs/
+*.RDS
+*.rds
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
