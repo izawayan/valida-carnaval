@@ -168,3 +168,16 @@ testthat::test_that("audit_coverage devolve uma linha por ano mesmo com anos rep
 
   testthat::expect_equal(result$year, c(1968L, 2010L))
 })
+
+testthat::test_that("prepare_raw_table converte glue para texto e trata tabelas vazias", {
+  scores <- fixture_scores()
+  scores$judge_number <- structure(scores$judge_number, class = c("glue", "character"))
+
+  prepared <- prepare_raw_table(scores)
+
+  testthat::expect_false(inherits(prepared$judge_number, "glue"))
+  testthat::expect_equal(prepared$judge_number, as.character(scores$judge_number))
+  testthat::expect_equal(nrow(prepared), nrow(scores))
+  testthat::expect_null(prepare_raw_table(NULL))
+  testthat::expect_null(prepare_raw_table(scores[0, ]))
+})

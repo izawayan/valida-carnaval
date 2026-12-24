@@ -180,3 +180,16 @@ empty_summary <- function(columns) {
   result <- as.data.frame(stats::setNames(replicate(length(columns), logical(0), simplify = FALSE), columns))
   result[0, , drop = FALSE]
 }
+
+# Prepara uma tabela bruta para exibição: converte colunas de classe especial
+# (como `glue`, usada em judge_number) para texto. Devolve NULL se vazia.
+prepare_raw_table <- function(data) {
+  if (!is.data.frame(data) || nrow(data) == 0) {
+    return(NULL)
+  }
+
+  data <- as.data.frame(data, stringsAsFactors = FALSE)
+  special <- vapply(data, function(column) inherits(column, "glue"), logical(1))
+  data[special] <- lapply(data[special], as.character)
+  data
+}
