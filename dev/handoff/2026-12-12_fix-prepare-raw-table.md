@@ -8,7 +8,7 @@
 
 | Issue | Título | Critério de aceite atendido |
 |---|---|---|
-| #2 | Corrigir erro na aba "Consulta de dados brutos" (função prepare_raw_table ausente) | Aba abre sem erro: pendente de confirmação no app. Teste unitário de `prepare_raw_table()` adicionado. `testthat::test_dir` passando: pendente de execução. |
+| #2 | Corrigir erro na aba "Consulta de dados brutos" (função prepare_raw_table ausente) | Aba abre sem erro: confirmado no app. Teste unitário de `prepare_raw_table()` adicionado. `testthat::test_dir` passando: 118 PASS. |
 
 Relacionada a #1 (auditoria histórica e consulta de dados).
 
@@ -42,7 +42,7 @@ Closes #2
 1. `testthat::test_dir("tests/testthat")`
 2. `shiny::runApp(".")` e abrir a aba "Consulta de dados brutos".
 
-**Riscos e pendências:** a aba só é coberta pelo teste unitário da função, não por teste de interface. Verificar a aba manualmente no app.
+**Riscos e pendências:** a aba só é coberta pelo teste unitário da função, não por teste de interface. Conferência da aba feita manualmente.
 
 ## 5. Passos no GitHub
 
@@ -66,7 +66,7 @@ git push -u origin fix/prepare-raw-table
 
 | Comando | Resultado |
 |---|---|
-| `testthat::test_dir("tests/testthat")` | Pendente: não executado nesta sessão. Preencher com o resultado real. |
-| `shiny::runApp(".")` + aba "Consulta de dados brutos" | Pendente: não executado nesta sessão. Preencher com o resultado real. |
+| `testthat::test_dir("tests/testthat")` | `[ FAIL 0 \| WARN 0 \| SKIP 0 \| PASS 118 ]` (audit-dataset 27, audit-pipeline 57, audit-rules 34). Executado em Windows com R 4.6.2. |
+| `shiny::runApp(".")` + aba "Consulta de dados brutos" | Aba abre sem erro. Conferido manualmente no app em Windows. |
 
 Não declarar aprovação sem execução real.
