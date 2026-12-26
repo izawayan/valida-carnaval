@@ -104,4 +104,4 @@ carnaval-auditoria/
 
 ## Fluxo de contribuição
 
-Este repositório segue trunk-based development, sem branch `develop`: `main` protegida, branches curtas, Conventional Commits, um Pull Request por issue e merge por **Squash and merge**. Consulte [`docs/GITHUB_PRIMEIROS_PASSOS.md`](docs/GITHUB_PRIMEIROS_PASSOS.md) antes da primeira publicação. O modelo de handoff fica em `dev/handoff/MODELO.md`.
+Este repositório segue trunk-based development, sem branch `develop`: `main` é a branch principal, com branches curtas, Conventional Commits, um Pull Request por issue e merge por **Squash and merge**. O passo a passo de branch, commit e PR está em `dev/handoff/MODELO.md`, e cada alteração termina com um handoff em `dev/handoff/`.
