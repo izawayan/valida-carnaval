@@ -167,3 +167,18 @@ testthat::test_that("filter_findings não devolve linhas vazias para valores aus
   testthat::expect_equal(nrow(filter_findings(findings)), 3L)
   testthat::expect_equal(nrow(filter_findings(findings, severity = "CRITICO")), 1L)
 })
+
+testthat::test_that("V02 ignora escola vazia ou só com espaços, mas mantém a duplicidade real", {
+  empty_school <- new_scores(c("", "", "A"), 2000, "BATERIA", c("judge1", "judge1", "judge2"), 10)
+  result <- audit_integrity(empty_school, years = 2000)
+  testthat::expect_false(any(result$rule == "V02_CHAVE_DUPLICADA"))
+  testthat::expect_true(any(result$rule == "V05_IDENTIFICADOR_NULO"))
+
+  blank_school <- new_scores(c("   ", "   "), 2000, "BATERIA", "judge1", 10)
+  testthat::expect_false(any(audit_integrity(blank_school, years = 2000)$rule == "V02_CHAVE_DUPLICADA"))
+
+  real_duplicate <- new_scores(c("A", "A"), 2000, "BATERIA", "judge1", 10)
+  testthat::expect_equal(
+    sum(audit_integrity(real_duplicate, years = 2000)$rule == "V02_CHAVE_DUPLICADA"), 2L
+  )
+})
