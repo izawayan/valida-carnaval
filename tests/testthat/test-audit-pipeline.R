@@ -181,3 +181,18 @@ testthat::test_that("prepare_raw_table converte glue para texto e trata tabelas 
   testthat::expect_null(prepare_raw_table(NULL))
   testthat::expect_null(prepare_raw_table(scores[0, ]))
 })
+
+testthat::test_that("scores NULL sem mensagem de erro é registrado como falha", {
+  audit <- run_dataset_audit(new_bundle(NULL), years = 2000)
+
+  testthat::expect_false(is.null(audit$getter_status$scores_error))
+  testthat::expect_true(all(audit$coverage$coverage_status == "ERRO_CONSULTA"))
+  testthat::expect_true("V00_CONSULTA" %in% audit$findings$rule)
+})
+
+testthat::test_that("tabela sem linhas continua como SEM_REGISTROS, não como erro", {
+  audit <- run_dataset_audit(new_bundle(fixture_scores()[0, ]), years = 2000)
+
+  testthat::expect_null(audit$getter_status$scores_error)
+  testthat::expect_true(all(audit$coverage$coverage_status == "SEM_REGISTROS"))
+})
