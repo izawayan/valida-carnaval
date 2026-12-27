@@ -44,6 +44,7 @@ run_dataset_audit <- function(data_bundle, years = 1968:2018, low_volume_ratio =
     scores = scores,
     parades = data_bundle$parades,
     remarks = data_bundle$remarks,
+    related_requested = data_bundle$related_requested,
     metadata = data_bundle$metadata,
     getter_status = list(
       scores_error = query_error,
@@ -86,6 +87,24 @@ findings_count_table <- function(findings) {
     "|---|---|---|",
     paste0("| ", counts$rule, " | ", counts$severity, " | ", counts$Freq, " |")
   )
+}
+
+# Motivo pelo qual a V10 (comparação com parades) não foi executada, ou NULL
+# se ela foi executada. Usa os campos guardados pela consulta.
+v10_not_run_reason <- function(audit) {
+  if (!is.null(audit$getter_status$scores_error)) {
+    return("a consulta de scores falhou")
+  }
+  if (!is.null(audit$getter_status$parades_error)) {
+    return(paste("erro em get_parades():", audit$getter_status$parades_error))
+  }
+  if (isFALSE(audit$related_requested)) {
+    return("consulta auxiliar não solicitada")
+  }
+  if (!is.data.frame(audit$parades) || !all(c("school", "year") %in% names(audit$parades))) {
+    return("get_parades() não retornou tabela com as colunas school e year")
+  }
+  NULL
 }
 
 # Relatório em Markdown. A lista de achados é limitada a `max_findings` linhas
@@ -141,10 +160,24 @@ build_audit_report <- function(audit, max_findings = 200) {
     "```text",
     table_as_text(coverage),
     "```",
-    "",
-    "## Achados de integridade",
     ""
   )
+
+  v10_reason <- v10_not_run_reason(audit)
+  if (!is.null(v10_reason)) {
+    lines <- c(
+      lines,
+      "## Verificações não executadas",
+      "",
+      paste0(
+        "- V10 (comparação de escolas com parades): não executada. Motivo: ",
+        v10_reason, ". A ausência de achados V10 não indica ausência de divergências."
+      ),
+      ""
+    )
+  }
+
+  lines <- c(lines, "## Achados de integridade", "")
 
   if (nrow(findings) == 0) {
     lines <- c(lines, "Nenhum achado foi produzido pelas regras executadas.")
