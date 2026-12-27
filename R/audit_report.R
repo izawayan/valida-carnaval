@@ -46,7 +46,7 @@ run_dataset_audit <- function(data_bundle, years = 1968:2018, low_volume_ratio =
     remarks = data_bundle$remarks,
     metadata = data_bundle$metadata,
     getter_status = list(
-      scores_error = data_bundle$scores_error,
+      scores_error = query_error,
       scores_warnings = data_bundle$scores_warnings,
       parades_error = data_bundle$parades_error,
       parades_warnings = data_bundle$parades_warnings,
