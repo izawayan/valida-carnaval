@@ -56,12 +56,14 @@ fetch_carnaval_data <- function(years = 1968:2018, include_related = TRUE) {
     )
     related_error <- if (include_related) install_message else NULL
 
-    return(assemble_data_bundle(
+    bundle <- assemble_data_bundle(
       empty_getter_result(install_message),
       empty_getter_result(related_error),
       empty_getter_result(related_error),
       years
-    ))
+    )
+    bundle$related_requested <- isTRUE(include_related)
+    return(bundle)
   }
 
   scores_result <- capture_getter(function() {
@@ -76,7 +78,9 @@ fetch_carnaval_data <- function(years = 1968:2018, include_related = TRUE) {
     remarks_result <- capture_getter(function() carnaval::get_remarks(years = years))
   }
 
-  assemble_data_bundle(scores_result, parades_result, remarks_result, years)
+  bundle <- assemble_data_bundle(scores_result, parades_result, remarks_result, years)
+  bundle$related_requested <- isTRUE(include_related)
+  bundle
 }
 
 # Extrai a primeira URL escrita literalmente em um trecho de código.

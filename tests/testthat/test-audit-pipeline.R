@@ -196,3 +196,32 @@ testthat::test_that("tabela sem linhas continua como SEM_REGISTROS, não como er
   testthat::expect_null(audit$getter_status$scores_error)
   testthat::expect_true(all(audit$coverage$coverage_status == "SEM_REGISTROS"))
 })
+
+testthat::test_that("o relatório indica quando a V10 não foi executada e o motivo", {
+  falhou <- new_bundle(fixture_scores())
+  falhou$parades_error <- "sem rede"
+  report <- paste(build_audit_report(run_dataset_audit(falhou, years = 2010)), collapse = "\n")
+  testthat::expect_match(report, "Verificações não executadas", fixed = TRUE)
+  testthat::expect_match(report, "erro em get_parades(): sem rede", fixed = TRUE)
+
+  nao_pedida <- new_bundle(fixture_scores())
+  nao_pedida$related_requested <- FALSE
+  report <- paste(build_audit_report(run_dataset_audit(nao_pedida, years = 2010)), collapse = "\n")
+  testthat::expect_match(report, "consulta auxiliar não solicitada", fixed = TRUE)
+
+  invalida <- new_bundle(fixture_scores(), parades = data.frame(x = 1))
+  report <- paste(build_audit_report(run_dataset_audit(invalida, years = 2010)), collapse = "\n")
+  testthat::expect_match(report, "não retornou tabela com as colunas school e year", fixed = TRUE)
+
+  scores_falhou <- new_bundle(NULL, scores_error = "x")
+  report <- paste(build_audit_report(run_dataset_audit(scores_falhou, years = 2010)), collapse = "\n")
+  testthat::expect_match(report, "a consulta de scores falhou", fixed = TRUE)
+})
+
+testthat::test_that("o relatório não mostra o aviso quando a V10 foi executada", {
+  valido <- new_bundle(fixture_scores(), parades = data.frame(school = "Portela", year = 2010L))
+  valido$related_requested <- TRUE
+  report <- paste(build_audit_report(run_dataset_audit(valido, years = 2010)), collapse = "\n")
+  testthat::expect_false(grepl("Verificações não executadas", report, fixed = TRUE))
+})
+
