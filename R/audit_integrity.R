@@ -176,7 +176,10 @@ find_duplicate_keys <- function(data) {
   }
 
   key_data <- data[key_columns]
-  complete <- stats::complete.cases(key_data)
+  # Valores vazios ou só com espaços contam como ausentes: complete.cases()
+  # trataria "" como completo e geraria duplicidades falsas.
+  present <- !is.na(key_data) & nzchar(trimws(as.matrix(key_data)))
+  complete <- rowSums(present) == length(key_columns)
   complete_keys <- key_data[complete, , drop = FALSE]
 
   flags <- rep(FALSE, nrow(data))
